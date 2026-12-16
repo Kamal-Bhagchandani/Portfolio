@@ -1,261 +1,360 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kamal Bhagchandani | Full-Stack & Cloud Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            900: '#1e3a8a',
-                            dark: '#0f172a'
-                        }
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Kamal Mukesh Bhagchandani — Software Engineer focused on backend engineering, cloud engineering and full-stack development.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Kamal Mukesh Bhagchandani | Software Engineer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              dark: '#0f172a'
             }
+          }
         }
-    </script>
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: Inter, sans-serif; }
+    .glass { background: rgba(15, 23, 42, .82); backdrop-filter: blur(14px); }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(59,130,246,.17), transparent 34%),
+        radial-gradient(circle at 82% 20%, rgba(34,211,238,.10), transparent 30%);
+    }
+    .section-kicker { letter-spacing: .18em; }
+    .project-card { transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(96,165,250,.55); }
+    .tag { border: 1px solid rgba(148,163,184,.18); }
+    .focus-ring:focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; }
+  </style>
 </head>
-<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/80 border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#" class="text-xl font-bold tracking-tight text-white">
-                Kamal<span class="text-brand-500">.B</span>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
+  <!-- Navigation -->
+  <header class="glass fixed inset-x-0 top-0 z-50 border-b border-slate-800">
+    <div class="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-6">
+      <a href="#home" class="focus-ring text-xl font-extrabold tracking-tight text-white">
+        Kamal<span class="text-blue-400"> Bhagchandani</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 lg:flex" aria-label="Main navigation">
+        <a class="hover:text-blue-400" href="#about">About</a>
+        <a class="hover:text-blue-400" href="#skills">Skills</a>
+        <a class="hover:text-blue-400" href="#projects">Projects</a>
+        <a class="hover:text-blue-400" href="#achievements">Achievements</a>
+        <a class="hover:text-blue-400" href="#education">Education</a>
+        <a class="hover:text-blue-400" href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4 text-slate-300">
+        <a class="focus-ring hover:text-white" href="mailto:kamal.m.bhagchandani@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        <a class="focus-ring hover:text-white" href="https://github.com/Kamal-Bhagchandani" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a class="focus-ring hover:text-white" href="https://linkedin.com/in/kamal-bhagchandani" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <button id="menuButton" class="focus-ring ml-1 rounded-lg border border-slate-700 px-3 py-2 lg:hidden" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-950 px-5 py-4 lg:hidden" aria-label="Mobile navigation">
+      <div class="flex flex-col gap-4 text-sm text-slate-300">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero-glow relative overflow-hidden pt-36 pb-24 sm:pt-30 sm:pb-32">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="max-w-4xl">
+          <p class="section-kicker mb-5 text-xs font-bold uppercase text-blue-400">Software Engineer · Pune, India</p>
+          <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-6xl">
+            Building practical software with
+            <span class="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">strong engineering foundations.</span>
+          </h1>
+          <p class="mt-7 max-w-3xl text-base leading-8 text-slate-300 sm:text-xl">
+            I'm Kamal Mukesh Bhagchandani, a final-year Information Technology student interested in
+            Backend Engineering, Cloud Engineering and Full Stack Development. I enjoy turning
+            concepts into working applications, building APIs and database-backed systems, and
+            learning through hands-on engineering.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a href="#projects" class="focus-ring rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/50 transition hover:bg-blue-500">
+              Explore My Work <i class="fa-solid fa-arrow-right ml-2"></i>
             </a>
-            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-brand-500 transition-colors">About</a>
-                <a href="#skills" class="hover:text-brand-500 transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-brand-500 transition-colors">Projects</a>
-                <a href="#cloud" class="hover:text-brand-500 transition-colors">Cloud & Achievements</a>
-            </nav>
-            <div class="flex items-center space-x-4">
-                <a href="mailto:bhagchandani@gmail.com" class="text-slate-300 hover:text-white transition-colors">
-                    <i class="fa-regular fa-envelope text-lg"></i>
-                </a>
-                <a href="https://github.com/Kamal-Bhagchandani" target="_blank" class="text-slate-300 hover:text-white transition-colors">
-                    <i class="fa-brands fa-github text-lg"></i>
-                </a>
-                <a href="https://linkedin.com/in/kamal-bhagchandani" target="_blank" class="text-slate-300 hover:text-white transition-colors">
-                    <i class="fa-brands fa-linkedin text-lg"></i>
-                </a>
-            </div>
+            <a href="mailto:kamal.m.bhagchandani@gmail.com" class="focus-ring rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-bold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
+              Get in Touch
+            </a>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
+            <span><i class="fa-solid fa-location-dot mr-2 text-blue-400"></i>Pimpri-Chinchwad, Pune</span>
+            <span><i class="fa-solid fa-graduation-cap mr-2 text-blue-400"></i>B.E. Information Technology · 2023–2027</span>
+            <span><i class="fa-solid fa-chart-line mr-2 text-blue-400"></i>CGPA 8.59</span>
+          </div>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="about" class="relative py-20 md:py-32 overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.1),transparent_50%)]"></div>
-        <div class="max-w-6xl mx-auto px-6 relative z-10">
-            <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20 mb-6">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Ready for Opportunities
-                </span>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                    Building robust web apps & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-cyan-400">cloud-native solutions</span>
-                </h1>
-                <p class="mt-6 text-lg md:text-xl text-slate-400 leading-relaxed">
-                    I am a final-year IT student specializing in full-stack engineering (MERN, Python) and cloud deployments. Passionate about writing optimized backend APIs, containerizing systems, and solving algorithmic problems.
-                </p>
-                <div class="mt-10 flex flex-wrap gap-4">
-                    <a href="mailto:bhagchandani@gmail.com" class="px-6 py-3 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all shadow-lg shadow-brand-600/20">
-                        Get In Touch
-                    </a>
-                    <a href="#projects" class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition-all border border-slate-700">
-                        View My Work
-                    </a>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Stats / Streaks Highlight -->
-    <section class="py-12 bg-slate-900/50 border-y border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div class="text-center md:text-left">
-                <p class="text-3xl md:text-4xl font-extrabold text-white">365+</p>
-                <p class="text-sm text-slate-400 mt-1">Coding Streak Days</p>
-            </div>
-            <div class="text-center md:text-left">
-                <p class="text-3xl md:text-4xl font-extrabold text-white">50+</p>
-                <p class="text-sm text-slate-400 mt-1">GCP Skill Badges</p>
-            </div>
-            <div class="text-center md:text-left">
-                <p class="text-3xl md:text-4xl font-extrabold text-white">160+</p>
-                <p class="text-sm text-slate-400 mt-1">GFG Coding Milestone</p>
-            </div>
-            <div class="text-center md:text-left">
-                <p class="text-3xl md:text-4xl font-extrabold text-white">3rd</p>
-                <p class="text-sm text-slate-400 mt-1">Place - Technovate '24</p>
-            </div>
-        </div>
+    <!-- Snapshot -->
+    <section class="border-y border-slate-800 bg-slate-900/60">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-7 px-5 py-9 sm:px-6 md:grid-cols-4">
+        <div><p class="text-3xl font-extrabold text-white sm:text-4xl">159</p><p class="mt-1 text-sm text-slate-400">Google Cloud Skill Badges</p></div>
+        <div><p class="text-3xl font-extrabold text-white sm:text-4xl">500</p><p class="mt-1 text-sm text-slate-400">LeetCode badge — day milestone</p></div>
+        <div><p class="text-3xl font-extrabold text-white sm:text-4xl">8.59</p><p class="mt-1 text-sm text-slate-400">Academic CGPA / 10</p></div>
+        <div><p class="text-3xl font-extrabold text-white sm:text-4xl">3rd</p><p class="mt-1 text-sm text-slate-400">Bro Code · Technovate 2024</p></div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 max-w-6xl mx-auto px-6">
-        <h2 class="text-3xl font-bold text-white mb-12">Technical Toolkit</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-500/30 transition-all">
-                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 mb-4">
-                    <i class="fa-solid fa-code text-lg"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-white mb-3">Languages & Core CS</h3>
-                <p class="text-sm text-slate-400 mb-4">Strong foundation in algorithms, data structures, and object-oriented design.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">C++</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Python</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Java</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">OOP</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">DBMS</span>
-                </div>
-            </div>
-            <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-500/30 transition-all">
-                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 mb-4">
-                    <i class="fa-solid fa-layer-group text-lg"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-white mb-3">Full-Stack Development</h3>
-                <p class="text-sm text-slate-400 mb-4">Building responsive frontends and secure, scalable backend REST APIs.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">React.js</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Node.js</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Express</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Django</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">MongoDB</span>
-                </div>
-            </div>
-            <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-500/30 transition-all">
-                <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 mb-4">
-                    <i class="fa-solid fa-cloud text-lg"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-white mb-3">Cloud, DevOps & ML</h3>
-                <p class="text-sm text-slate-400 mb-4">Containerizing applications and deploying deep learning pipelines on cloud infrastructure.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Docker</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">GCP</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">TensorFlow</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">CI/CD</span>
-                    <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">CNN</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-slate-900/30">
-        <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-3xl font-bold text-white mb-12">Featured Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Project 1 -->
-                <div class="flex flex-col justify-between p-8 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold text-white">Jira-Lite</h3>
-                            <div class="flex space-x-3">
-                                <a href="https://github.com/Kamal-Bhagchandani" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
-                            </div>
-                        </div>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                            A role-based project management system supporting secure task workflows, team assignment, and dynamic updates. Built with JWT authentication, middleware request validation, and optimized MongoDB relationships.
-                        </p>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">MERN Stack</span>
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">JWT Auth</span>
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">REST APIs</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="flex flex-col justify-between p-8 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold text-white">Fruit Recognition Web App</h3>
-                            <div class="flex space-x-3">
-                                <a href="https://github.com/Kamal-Bhagchandani" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
-                            </div>
-                        </div>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                            Deep learning-based image classification web application. Features custom-built backend APIs for image upload, real-time inference, and confidence-based prediction. Containerized with Docker and deployed on Render.
-                        </p>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Python</span>
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">TensorFlow</span>
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Docker</span>
-                            <span class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300">Flask</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cloud & Achievements -->
-    <section id="cloud" class="py-20 max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-                <h2 class="text-3xl font-bold text-white mb-6">Cloud & DevOps Experience</h2>
-                <p class="text-slate-400 mb-6 leading-relaxed">
-                    Completed over 50+ Google Cloud Skill Badges through the Google Arcade Program. Gained hands-on experience in cloud resource management, Linux command-line operations, CI/CD workflows, and container orchestration.
-                </p>
-                <div class="space-y-4">
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-500 mt-1"><i class="fa-solid fa-circle-check"></i></span>
-                        <p class="text-slate-300 text-sm">Hands-on with Compute Engine, Cloud Storage, IAM, and Cloud Shell.</p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-500 mt-1"><i class="fa-solid fa-circle-check"></i></span>
-                        <p class="text-slate-300 text-sm">Troubleshooting, log analysis, and monitoring for cloud resources.</p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-500 mt-1"><i class="fa-solid fa-circle-check"></i></span>
-                        <p class="text-slate-300 text-sm">AI/ML Badges in TensorFlow, Neural Networks, and Object Detection.</p>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <h2 class="text-3xl font-bold text-white mb-6">Achievements & Education</h2>
-                <div class="space-y-6">
-                    <div class="p-5 rounded-lg bg-slate-900 border border-slate-800">
-                        <span class="text-xs font-semibold text-brand-500 uppercase tracking-wider">Coding Competitions</span>
-                        <h4 class="text-base font-bold text-white mt-1">3rd Prize - Bro Code (Technovate 2024)</h4>
-                        <p class="text-slate-400 text-sm mt-1">Secured podium finish in college-wide coding competition.</p>
-                    </div>
-                    <div class="p-5 rounded-lg bg-slate-900 border border-slate-800">
-                        <span class="text-xs font-semibold text-brand-500 uppercase tracking-wider">Education</span>
-                        <h4 class="text-base font-bold text-white mt-1">B.E. in Information Technology</h4>
-                        <p class="text-slate-400 text-sm mt-1">Pimpri Chinchwad College of Engineering and Research, Ravet</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 py-12 bg-slate-950">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-            <p class="text-slate-500 text-sm">
-                &copy; 2024 Kamal Bhagchandani. All rights reserved.
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-24">
+      <div class="grid gap-12 lg:grid-cols-[1.15fr_.85fr]">
+        <div>
+          <p class="section-kicker text-xs font-bold uppercase text-blue-400">A little about me</p>
+          <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">From learning concepts to building working systems.</h2>
+          <div class="mt-6 space-y-4 leading-8 text-slate-300">
+            <p>
+              I'm pursuing a B.E. in Information Technology at Pimpri Chinchwad College of Engineering
+              &amp; Research, Ravet. My project work has helped me apply concepts in backend development,
+              databases, authentication, frontend integration, deployment and applied machine learning.
             </p>
-            <div class="flex space-x-6 text-sm text-slate-400">
-                <a href="mailto:bhagchandani@gmail.com" class="hover:text-white transition-colors">Email</a>
-                <a href="https://github.com/Kamal-Bhagchandani" target="_blank" class="hover:text-white transition-colors">GitHub</a>
-                <a href="https://linkedin.com/in/kamal-bhagchandani" target="_blank" class="hover:text-white transition-colors">LinkedIn</a>
-            </div>
+            <p>
+              I am especially interested in backend and cloud engineering, while continuing to build
+              full-stack applications and strengthen my understanding of software architecture.
+              I value practical problem-solving, clear technical decisions and reliable implementation.
+            </p>
+          </div>
         </div>
-    </footer>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
+          <p class="text-sm font-bold uppercase tracking-wider text-slate-400">Career interests</p>
+          <div class="mt-5 space-y-4">
+            <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400"><i class="fa-solid fa-server"></i></span><div><h3 class="font-bold text-white">Backend Engineering</h3><p class="mt-1 text-sm leading-6 text-slate-400">APIs, authentication, databases and application logic.</p></div></div>
+            <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300"><i class="fa-solid fa-cloud"></i></span><div><h3 class="font-bold text-white">Cloud Engineering</h3><p class="mt-1 text-sm leading-6 text-slate-400">Cloud platforms, containers, deployment and infrastructure fundamentals.</p></div></div>
+            <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-300"><i class="fa-solid fa-code"></i></span><div><h3 class="font-bold text-white">Full Stack Development</h3><p class="mt-1 text-sm leading-6 text-slate-400">Building frontend experiences connected to backend services.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Skills -->
+    <section id="skills" class="border-y border-slate-800 bg-slate-900/35">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-24">
+        <div class="max-w-2xl"><p class="section-kicker text-xs font-bold uppercase text-blue-400">Technical toolkit</p><h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Skills &amp; technologies</h2><p class="mt-4 leading-7 text-slate-400">Grouped by current proficiency to give a realistic view of my hands-on experience.</p></div>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+            <div class="flex items-center justify-between"><h3 class="text-lg font-bold text-white">Strong</h3><span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">Core</span></div>
+            <p class="mt-2 text-sm text-slate-400">Technologies I have used extensively in practical work.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag rounded-lg px-3 py-1.5 text-sm">Node.js</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Express.js</span><span class="tag rounded-lg px-3 py-1.5 text-sm">MongoDB</span><span class="tag rounded-lg px-3 py-1.5 text-sm">MySQL</span><span class="tag rounded-lg px-3 py-1.5 text-sm">GCP</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Git</span><span class="tag rounded-lg px-3 py-1.5 text-sm">GitHub</span>
+            </div>
+          </article>
+          <article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+            <div class="flex items-center justify-between"><h3 class="text-lg font-bold text-white">Working</h3><span class="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">Practical</span></div>
+            <p class="mt-2 text-sm text-slate-400">Technologies I have used in projects and continued learning.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag rounded-lg px-3 py-1.5 text-sm">React.js</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Tailwind CSS</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Django</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Docker</span><span class="tag rounded-lg px-3 py-1.5 text-sm">TensorFlow</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Pandas</span><span class="tag rounded-lg px-3 py-1.5 text-sm">NumPy</span><span class="tag rounded-lg px-3 py-1.5 text-sm">DSA</span>
+            </div>
+          </article>
+          <article class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+            <div class="flex items-center justify-between"><h3 class="text-lg font-bold text-white">Beginner</h3><span class="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">Learning</span></div>
+            <p class="mt-2 text-sm text-slate-400">Technologies where I have introductory or early hands-on exposure.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag rounded-lg px-3 py-1.5 text-sm">Flask</span><span class="tag rounded-lg px-3 py-1.5 text-sm">Kubernetes</span><span class="tag rounded-lg px-3 py-1.5 text-sm">TypeScript</span>
+            </div>
+          </article>
+        </div>
+        <p class="mt-5 text-xs leading-6 text-slate-500">Additional exposure: C++, Java, Python, JavaScript, HTML, CSS, REST APIs, JWT, Mongoose, SQLite, Postman, Linux CLI and CI/CD concepts. MySQL is my established hands-on relational database experience; PostgreSQL is being explored in the Intrasense project.</p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-24">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div><p class="section-kicker text-xs font-bold uppercase text-blue-400">Selected work</p><h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Projects</h2><p class="mt-4 max-w-2xl leading-7 text-slate-400">A selection of applications and prototypes demonstrating my work across backend, full-stack, cloud and applied machine learning.</p></div>
+        <a href="https://github.com/Kamal-Bhagchandani" target="_blank" rel="noreferrer" class="focus-ring text-sm font-semibold text-blue-400 hover:text-blue-300">View GitHub profile <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
+      </div>
+
+      <div class="mt-10 grid gap-7 lg:grid-cols-2">
+        <!-- Jira-Lite -->
+        <article class="project-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-7 sm:p-8">
+          <div class="flex items-start justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-blue-400">Featured · Full Stack</span><h3 class="mt-2 text-2xl font-extrabold text-white">Jira-Lite</h3></div><span class="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">Deployed</span></div>
+          <p class="mt-4 leading-7 text-slate-300">A Jira-inspired role-based project management application for creating projects, collaborating with members, assigning tasks and tracking progress through a Kanban workflow.</p>
+          <ul class="mt-5 space-y-2 text-sm leading-6 text-slate-400">
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>JWT authentication and protected routes.</li>
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>Project and member management with role-based permissions.</li>
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>Task assignment, priorities, due dates and workflow status.</li>
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>React forms with validation and REST API integration.</li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-2"><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">React</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Node.js</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Express</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">MongoDB</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">JWT</span></div>
+          <div class="mt-auto flex flex-wrap gap-4 border-t border-slate-800 pt-6">
+            <a class="text-sm font-semibold text-blue-400 hover:text-blue-300" href="https://jira-lite-mu.vercel.app" target="_blank" rel="noreferrer">Live application <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
+            <a class="text-sm font-semibold text-slate-300 hover:text-white" href="https://github.com/Kamal-Bhagchandani/jira-lite" target="_blank" rel="noreferrer">Source code <i class="fa-brands fa-github ml-1"></i></a>
+          </div>
+        </article>
+
+        <!-- Intrasense -->
+        <article class="project-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-7 sm:p-8">
+          <div class="flex items-start justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Featured · Hackathon</span><h3 class="mt-2 text-2xl font-extrabold text-white">INTRASENSE</h3></div><span class="rounded-lg bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300">In progress</span></div>
+          <p class="mt-4 leading-7 text-slate-300">An informal-transit sensing and intelligence platform concept focused on turning smartphone location data into mobility insights such as routes, stops, demand patterns and congestion visualizations.</p>
+          <ul class="mt-5 space-y-2 text-sm leading-6 text-slate-400">
+            <li><i class="fa-solid fa-check mr-2 text-cyan-300"></i>Interactive mobility dashboard and MapLibre GL map.</li>
+            <li><i class="fa-solid fa-check mr-2 text-cyan-300"></i>Demonstration views for routes, markers, heatmaps and analytics.</li>
+            <li><i class="fa-solid fa-check mr-2 text-cyan-300"></i>Frontend and backend foundations in a four-member team.</li>
+          </ul>
+          <p class="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs leading-6 text-slate-400">Current dashboard visualizes illustrative data. GPS ingestion, backend API integration, ML processing and the complete GIS data pipeline remain under development.</p>
+          <div class="mt-6 flex flex-wrap gap-2"><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">React</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">TypeScript</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">MapLibre GL</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">FastAPI</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">PostGIS</span></div>
+          <div class="mt-auto border-t border-slate-800 pt-6"><a class="text-sm font-semibold text-slate-300 hover:text-white" href="https://github.com/Kamal-Bhagchandani/intrasense" target="_blank" rel="noreferrer">Repository (private) <i class="fa-brands fa-github ml-1"></i></a></div>
+        </article>
+
+        <!-- Fruit Recognition -->
+        <article class="project-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-7 sm:p-8">
+          <div><span class="text-xs font-bold uppercase tracking-wider text-blue-400">Applied Machine Learning</span><h3 class="mt-2 text-2xl font-extrabold text-white">Fruit Recognition Web App</h3></div>
+          <p class="mt-4 leading-7 text-slate-300">A CNN-powered image classification application that predicts one of four trained fruit categories—Apple, Banana, Grapes or Mango—from an uploaded image.</p>
+          <ul class="mt-5 space-y-2 text-sm leading-6 text-slate-400">
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>Image upload, preview and confidence-based prediction.</li>
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>Flask backend with TensorFlow/Keras inference.</li>
+            <li><i class="fa-solid fa-check mr-2 text-blue-400"></i>Dockerized deployment using Gunicorn and Render.</li>
+          </ul>
+          <p class="mt-4 text-3xl font-extrabold text-white">87.18% <span class="text-sm font-medium text-slate-400">reported test accuracy</span></p>
+          <div class="mt-6 flex flex-wrap gap-2"><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Python</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Flask</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">TensorFlow</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Docker</span></div>
+          <div class="mt-auto border-t border-slate-800 pt-6"><a class="text-sm font-semibold text-slate-300 hover:text-white" href="https://github.com/Kamal-Bhagchandani/fruit-recognition-app" target="_blank" rel="noreferrer">Source code <i class="fa-brands fa-github ml-1"></i></a></div>
+        </article>
+
+        <!-- PHP -->
+        <article class="project-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-7 sm:p-8">
+          <div><span class="text-xs font-bold uppercase tracking-wider text-slate-400">Additional Project</span><h3 class="mt-2 text-2xl font-extrabold text-white">PHP Student Management System</h3></div>
+          <p class="mt-4 leading-7 text-slate-300">An administrator-focused student record management application with authentication, CRUD operations, search and server-side validation.</p>
+          <div class="mt-6 flex flex-wrap gap-2"><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">PHP 8</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">MySQL</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Bootstrap</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Docker</span></div>
+          <div class="mt-auto border-t border-slate-800 pt-6"><a class="text-sm font-semibold text-slate-300 hover:text-white" href="https://github.com/Kamal-Bhagchandani/php-student-management-system" target="_blank" rel="noreferrer">Source code <i class="fa-brands fa-github ml-1"></i></a></div>
+        </article>
+
+        <!-- Client Dashboard -->
+        <article class="project-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-7 sm:p-8">
+          <div><span class="text-xs font-bold uppercase tracking-wider text-slate-400">Additional Project · Incomplete</span><h3 class="mt-2 text-2xl font-extrabold text-white">Client Project Dashboard</h3></div>
+          <p class="mt-4 leading-7 text-slate-300">A dashboard interface developed as part of an internship assignment. The frontend UI and pages were completed; backend development remained unfinished.</p>
+          <div class="mt-6 flex flex-wrap gap-2"><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">React</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">TypeScript</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Vite</span></div>
+          <div class="mt-auto border-t border-slate-800 pt-6"><a class="text-sm font-semibold text-slate-300 hover:text-white" href="https://github.com/Kamal-Bhagchandani/client-project-dashboard" target="_blank" rel="noreferrer">Source code <i class="fa-brands fa-github ml-1"></i></a></div>
+        </article>
+
+        <!-- Ebento -->
+        <article class="project-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-7 sm:p-8">
+          <div><span class="text-xs font-bold uppercase tracking-wider text-slate-400">Team Project · Incomplete</span><h3 class="mt-2 text-2xl font-extrabold text-white">Ebento</h3></div>
+          <p class="mt-4 leading-7 text-slate-300">An inter-college events platform concept intended to help college clubs publicize events and students discover activities across institutions. My work included Django setup, routing, views and frontend integration.</p>
+          <div class="mt-6 flex flex-wrap gap-2"><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Django</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Python</span><span class="tag rounded-md px-2.5 py-1 text-xs text-slate-300">Frontend Integration</span></div>
+          <div class="mt-auto border-t border-slate-800 pt-6"><a class="text-sm font-semibold text-slate-300 hover:text-white" href="https://github.com/Kamal-Bhagchandani/Ebento_WebApp" target="_blank" rel="noreferrer">Private repository <i class="fa-brands fa-github ml-1"></i></a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="border-y border-slate-800 bg-slate-900/35">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-24">
+        <div class="grid gap-12 lg:grid-cols-2">
+          <div>
+            <p class="section-kicker text-xs font-bold uppercase text-blue-400">Cloud & continuous learning</p>
+            <h2 class="mt-3 text-3xl font-extrabold text-white">Learning by building.</h2>
+            <p class="mt-5 leading-7 text-slate-400">My Google Cloud learning journey includes 159 Skill Badges across cloud technologies and hands-on labs. I have also explored AI/ML learning paths covering TensorFlow, neural networks and object detection.</p>
+            <a href="https://www.skills.google/public_profiles/b1959a75-cbba-4901-9b32-93b5c2ad2316" target="_blank" rel="noreferrer" class="focus-ring mt-6 inline-flex items-center rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-300 hover:bg-blue-500/15">View Google Cloud Skills profile <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a>
+            <a href="https://g.dev/KamalBhagchandani" target="_blank" rel="noreferrer" class="focus-ring mt-6 inline-flex items-center rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-300 hover:bg-blue-500/15">View Google Builder Hub profile <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a>
+          </div>
+          <div class="space-y-4">
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="text-xs font-bold uppercase tracking-wider text-blue-400">Google Gen AI Academy</p><h3 class="mt-2 font-bold text-white">APAC Cohort 3 · 2026</h3></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="text-xs font-bold uppercase tracking-wider text-blue-400">Problem Solving</p><h3 class="mt-2 font-bold text-white">LeetCode 500-Day Badge</h3><p class="mt-1 text-sm text-slate-400">A milestone in consistent problem-solving practice.</p></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="text-xs font-bold uppercase tracking-wider text-blue-400">GeeksforGeeks</p><h3 class="mt-2 font-bold text-white">GfG 160 · Full Stack Web Development</h3></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="text-xs font-bold uppercase tracking-wider text-blue-400">Competition</p><h3 class="mt-2 font-bold text-white">3rd Prize — Bro Code, Technovate 2024</h3><p class="mt-1 text-sm text-slate-400">College coding competition.</p></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="text-xs font-bold uppercase tracking-wider text-blue-400">College Coding Contests</p><h3 class="mt-2 font-bold text-white">2nd Place — Weekly CodeChef Contests</h3><p class="mt-1 text-sm text-slate-400">Recognition for consistent performance.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & activities -->
+    <section id="education" class="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:py-24">
+      <p class="section-kicker text-xs font-bold uppercase text-blue-400">Background</p>
+      <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Education & activities</h2>
+      <div class="mt-9 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
+          <i class="fa-solid fa-graduation-cap text-2xl text-blue-400"></i>
+          <h3 class="mt-4 text-xl font-bold text-white">B.E. Information Technology</h3>
+          <p class="mt-2 text-slate-300">Pimpri Chinchwad College of Engineering &amp; Research, Ravet</p>
+          <p class="mt-1 text-sm text-slate-400">Savitribai Phule Pune University · 2023–2027</p>
+          <p class="mt-5 text-2xl font-extrabold text-white">8.59 <span class="text-sm font-medium text-slate-400">CGPA / 10</span></p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
+          <i class="fa-solid fa-people-group text-2xl text-blue-400"></i>
+          <h3 class="mt-4 text-xl font-bold text-white">College involvement</h3>
+          <p class="mt-3 font-semibold text-slate-200">ACM Club · Technical Team Member</p>
+          <p class="mt-1 text-sm leading-6 text-slate-400">Helped find, curate and adapt DSA problems for college coding events.</p>
+          <p class="mt-4 font-semibold text-slate-200">International Relations Club</p>
+          <p class="mt-1 text-sm text-slate-400">Member.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="border-t border-slate-800 bg-slate-900/45">
+      <div class="mx-auto max-w-6xl px-5 py-20 text-center sm:px-6 lg:py-24">
+        <p class="section-kicker text-xs font-bold uppercase text-blue-400">Get in touch</p>
+        <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-5xl">Let's build something useful.</h2>
+        <p class="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">I'm interested in opportunities across Backend Engineering, Cloud Engineering and Full Stack Development.</p>
+        <a href="mailto:kamal.m.bhagchandani@gmail.com" class="focus-ring mt-8 inline-flex rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white transition hover:bg-blue-500">Contact Me <i class="fa-regular fa-paper-plane ml-2"></i></a>
+        <div class="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 text-sm text-slate-300">
+          <a class="hover:text-blue-400" href="mailto:kamal.m.bhagchandani@gmail.com"><i class="fa-regular fa-envelope mr-2"></i>kamal.m.bhagchandani@gmail.com</a>
+          <a class="hover:text-blue-400" href="https://linkedin.com/in/kamal-bhagchandani" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin mr-2"></i>LinkedIn</a>
+          <a class="hover:text-blue-400" href="https://github.com/Kamal-Bhagchandani" target="_blank" rel="noreferrer"><i class="fa-brands fa-github mr-2"></i>GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-7">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 text-xs text-slate-500 sm:flex-row sm:px-6">
+      <p>&copy; <span id="year"></span> Kamal Mukesh Bhagchandani. All rights reserved.</p>
+      <a href="#home" class="hover:text-slate-300">Back to top <i class="fa-solid fa-arrow-up ml-1"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuButton.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      menuButton.innerHTML = isExpanded
+        ? '<i class="fa-solid fa-bars"></i>'
+        : '<i class="fa-solid fa-xmark"></i>';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
